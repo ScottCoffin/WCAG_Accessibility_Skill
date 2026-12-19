@@ -1,0 +1,6 @@
+node_modules/
+a11y-output/
+test-results/
+playwright-report/
+.npm-cache/
+*.tgz

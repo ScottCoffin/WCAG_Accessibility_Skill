@@ -1,0 +1,24 @@
+{
+  "name": "a11y-toolkit",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Framework-agnostic web accessibility test harness (axe-core + Playwright) with a Shiny profile, WCAG 2.2 AA evidence log and report generator.",
+  "scripts": {
+    "install:toolkit": "node scripts/install.mjs",
+    "selfcheck": "node scripts/selfcheck.mjs",
+    "test:unit": "node --test unit/toolkit.test.mjs",
+    "test:smoke": "node scripts/smoke.mjs",
+    "test:integration": "node scripts/integration.mjs",
+    "verify": "npm run test:unit && npm run test:smoke && npm run test:integration",
+    "test": "playwright test",
+    "report": "node scripts/report.mjs"
+  },
+  "bin": { "a11y-toolkit-install": "scripts/install.mjs" },
+  "files": ["README.md", "SKILL.md", "AGENTS.md", "a11y.config.json", "playwright.config.mjs", "lib/", "data/", "tests/", "unit/", "scripts/", "docs/", "a11y-evidence/", "templates/", "fixtures/"],
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.0",
+    "@playwright/test": "^1.56.0"
+  },
+  "engines": { "node": ">=22.12.0" }
+}

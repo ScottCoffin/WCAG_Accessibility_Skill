@@ -1,0 +1,48 @@
+{
+  "framework": "shiny",
+  "baseURL": "https://oehha.shinyapps.io/OEHHA_PFAS_PK_V0_1/",
+  "webServer": null,
+  "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+  "includeBestPractices": false,
+  "failOnImpact": ["minor", "moderate", "serious", "critical"],
+  "exclude": [],
+  "settleMs": 500,
+  "keyboard": { "maxTabs": 120 },
+  "outputDir": "a11y-output/oehha-pfas-pk/results",
+  "allowlist": [],
+  "scenarios": [
+    {
+      "name": "experiment-inputs",
+      "steps": [
+        { "do": "goto", "url": "./" },
+        { "do": "waitFor", "selector": "#shiny-tab-inputs.active" },
+        { "do": "scan", "label": "experiment-inputs" },
+        { "do": "keyboard", "label": "experiment-inputs" },
+        { "do": "reflow", "label": "experiment-inputs" },
+        { "do": "textSpacing", "label": "experiment-inputs" }
+      ]
+    },
+    {
+      "name": "model-parameters",
+      "steps": [
+        { "do": "goto", "url": "./" },
+        { "do": "waitFor", "selector": "#shiny-tab-inputs.active" },
+        { "do": "click", "selector": ".sidebar-toggle", "projects": ["mobile-chromium"] },
+        { "do": "click", "selector": "a[data-value='parameters']" },
+        { "do": "waitFor", "selector": "a[data-value='parameters'][aria-selected='true']" },
+        { "do": "scan", "label": "model-parameters" }
+      ]
+    },
+    {
+      "name": "results-before-simulation",
+      "steps": [
+        { "do": "goto", "url": "./" },
+        { "do": "waitFor", "selector": "#shiny-tab-inputs.active" },
+        { "do": "click", "selector": ".sidebar-toggle", "projects": ["mobile-chromium"] },
+        { "do": "click", "selector": "a[data-value='results']" },
+        { "do": "waitFor", "selector": "a[data-value='results'][aria-selected='true']" },
+        { "do": "scan", "label": "results-tab" }
+      ]
+    }
+  ]
+}

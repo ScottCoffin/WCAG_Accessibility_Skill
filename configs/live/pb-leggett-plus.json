@@ -1,0 +1,46 @@
+{
+  "framework": "shiny",
+  "baseURL": "https://oehha.shinyapps.io/Pb_Leggett_Plus/",
+  "webServer": null,
+  "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+  "includeBestPractices": false,
+  "failOnImpact": ["minor", "moderate", "serious", "critical"],
+  "exclude": [],
+  "settleMs": 500,
+  "keyboard": { "maxTabs": 120 },
+  "outputDir": "a11y-output/pb-leggett-plus/results",
+  "allowlist": [],
+  "scenarios": [
+    {
+      "name": "scenario-design",
+      "steps": [
+        { "do": "goto", "url": "./" },
+        { "do": "waitFor", "selector": "h1:has-text('Design Exposure Scenario')" },
+        { "do": "scan", "label": "scenario-design" },
+        { "do": "keyboard", "label": "scenario-design" },
+        { "do": "reflow", "label": "scenario-design" },
+        { "do": "textSpacing", "label": "scenario-design" }
+      ]
+    },
+    {
+      "name": "results-tab-before-simulation",
+      "steps": [
+        { "do": "goto", "url": "./" },
+        { "do": "waitFor", "selector": "h1:has-text('Design Exposure Scenario')" },
+        { "do": "click", "selector": "a[data-value='tab_results']" },
+        { "do": "waitFor", "selector": "a[data-value='tab_results'][aria-selected='true']" },
+        { "do": "scan", "label": "results-tab" }
+      ]
+    },
+    {
+      "name": "about-tab",
+      "steps": [
+        { "do": "goto", "url": "./" },
+        { "do": "waitFor", "selector": "h1:has-text('Design Exposure Scenario')" },
+        { "do": "click", "selector": "a[data-value='tab_about']" },
+        { "do": "waitFor", "selector": "a[data-value='tab_about'][aria-selected='true']" },
+        { "do": "scan", "label": "about-tab" }
+      ]
+    }
+  ]
+}

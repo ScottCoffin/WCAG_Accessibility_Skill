@@ -1,0 +1,26 @@
+{
+  "framework": "shiny",
+  "baseURL": "REPLACE_BASE_URL",
+  "webServer": null,
+  "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+  "includeBestPractices": false,
+  "failOnImpact": ["minor", "moderate", "serious", "critical"],
+  "exclude": [],
+  "settleMs": 500,
+  "keyboard": { "maxTabs": 150 },
+  "outputDir": "a11y-output/results",
+  "allowlist": [],
+  "scenarios": [
+    {
+      "name": "initial-load",
+      "steps": [
+        { "do": "goto", "url": "/" },
+        { "do": "waitFor", "selector": "REPLACE_MAIN_SELECTOR" },
+        { "do": "scan", "label": "initial" },
+        { "do": "keyboard", "label": "initial" },
+        { "do": "reflow", "label": "initial" },
+        { "do": "textSpacing", "label": "initial" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "framework": "generic",
+  "baseURL": "http://127.0.0.1:4173",
+  "webServer": null,
+  "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+  "includeBestPractices": false,
+  "failOnImpact": ["minor", "moderate", "serious", "critical"],
+  "exclude": [],
+  "settleMs": 100,
+  "keyboard": { "maxTabs": 20 },
+  "outputDir": "a11y-output/results",
+  "allowlist": [],
+  "scenarios": [
+    {
+      "name": "fixture-initial",
+      "steps": [
+        { "do": "goto", "url": "/" },
+        { "do": "waitFor", "selector": "main" },
+        { "do": "scan", "label": "initial" },
+        { "do": "keyboard", "label": "initial" },
+        { "do": "reflow", "label": "initial" },
+        { "do": "textSpacing", "label": "initial" }
+      ]
+    }
+  ]
+}

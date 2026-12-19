@@ -1,0 +1,70 @@
+{
+  "framework": "shiny",
+  "baseURL": "https://sccwrp.shinyapps.io/aq_mp_tox_shiny/",
+  "webServer": null,
+  "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+  "includeBestPractices": false,
+  "failOnImpact": ["minor", "moderate", "serious", "critical"],
+  "exclude": [],
+  "settleMs": 500,
+  "keyboard": { "maxTabs": 120 },
+  "outputDir": "a11y-output/tomex-aquatic/results",
+  "allowlist": [],
+  "scenarios": [
+    {
+      "name": "welcome",
+      "steps": [
+        { "do": "goto", "url": "./" },
+        { "do": "waitFor", "selector": "#shiny-tab-Welcome.active" },
+        { "do": "scan", "label": "welcome" },
+        { "do": "keyboard", "label": "welcome" },
+        { "do": "reflow", "label": "welcome" },
+        { "do": "textSpacing", "label": "welcome" }
+      ]
+    },
+    {
+      "name": "search",
+      "steps": [
+        { "do": "goto", "url": "./" },
+        { "do": "waitFor", "selector": "#shiny-tab-Welcome.active" },
+        { "do": "click", "selector": ".sidebar-toggle", "projects": ["mobile-chromium"] },
+        { "do": "click", "selector": "a[data-value='Search']" },
+        { "do": "waitFor", "selector": "#shiny-tab-Search h3:has-text('Search Database')" },
+        { "do": "scan", "label": "search" }
+      ]
+    },
+    {
+      "name": "exploration",
+      "steps": [
+        { "do": "goto", "url": "./" },
+        { "do": "waitFor", "selector": "#shiny-tab-Welcome.active" },
+        { "do": "click", "selector": ".sidebar-toggle", "projects": ["mobile-chromium"] },
+        { "do": "click", "selector": "a[data-value='Exploration']" },
+        { "do": "waitFor", "selector": "#shiny-tab-Exploration h3:has-text('Data Selection')" },
+        { "do": "scan", "label": "exploration" }
+      ]
+    },
+    {
+      "name": "calculators",
+      "steps": [
+        { "do": "goto", "url": "./" },
+        { "do": "waitFor", "selector": "#shiny-tab-Welcome.active" },
+        { "do": "click", "selector": ".sidebar-toggle", "projects": ["mobile-chromium"] },
+        { "do": "click", "selector": "a[data-value='Calculators']" },
+        { "do": "waitFor", "selector": "#shiny-tab-Calculators h3:has-text('Probability Distributions')" },
+        { "do": "scan", "label": "calculators" }
+      ]
+    },
+    {
+      "name": "predictions",
+      "steps": [
+        { "do": "goto", "url": "./" },
+        { "do": "waitFor", "selector": "#shiny-tab-Welcome.active" },
+        { "do": "click", "selector": ".sidebar-toggle", "projects": ["mobile-chromium"] },
+        { "do": "click", "selector": "a[data-value='Predictions']" },
+        { "do": "waitFor", "selector": "#shiny-tab-Predictions h3:has-text('Model Predictions')" },
+        { "do": "scan", "label": "predictions" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "_comment": "Replace every REPLACE_* value. Selectors use Playwright selector syntax (e.g. role=button[name=\"Run model\"i], #id, text=...).",
+  "framework": "shiny",
+  "baseURL": "REPLACE_BASE_URL",
+  "webServer": null,
+  "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+  "includeBestPractices": false,
+  "failOnImpact": ["minor", "moderate", "serious", "critical"],
+  "exclude": [],
+  "settleMs": 500,
+  "keyboard": { "maxTabs": 150 },
+  "outputDir": "a11y-output/results",
+  "allowlist": [],
+  "scenarios": [
+    {
+      "name": "initial-load",
+      "steps": [
+        { "do": "goto", "url": "/" },
+        { "do": "scan", "label": "initial" },
+        { "do": "keyboard", "label": "initial" },
+        { "do": "reflow", "label": "initial" },
+        { "do": "textSpacing", "label": "initial" }
+      ]
+    },
+    {
+      "name": "run-model-and-view-results",
+      "steps": [
+        { "do": "goto", "url": "/" },
+        { "do": "fill", "selector": "REPLACE_numeric_input_selector", "value": "REPLACE_value" },
+        { "do": "click", "selector": "REPLACE_run_button_selector" },
+        { "do": "waitFor", "selector": "REPLACE_result_output_selector" },
+        { "do": "scan", "label": "results-shown" },
+        { "do": "keyboard", "label": "results-shown" }
+      ]
+    },
+    {
+      "name": "invalid-input-error-state",
+      "steps": [
+        { "do": "goto", "url": "/" },
+        { "do": "fill", "selector": "REPLACE_numeric_input_selector", "value": "-1" },
+        { "do": "click", "selector": "REPLACE_run_button_selector" },
+        { "do": "scan", "label": "error-state" }
+      ]
+    }
+  ]
+}
